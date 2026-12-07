@@ -12,12 +12,35 @@
     <meta property="og:description" content="Студент и лаборант РТУ МИРЭА. Data Science, ML, LLM. Преподаватель Яндекс Лицея.">
     <meta property="og:url" content="https://alex-50.github.io/">
     <meta property="og:locale" content="ru_RU">
+    <meta property="og:image" content="https://alex-50.github.io/assets/avatar.jpg">
+    <meta property="og:image:alt" content="Александр Баранов">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="1280">
+    <meta property="og:site_name" content="Александр Баранов">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Александр Баранов · Data Science / ML">
+    <meta name="twitter:description" content="Студент и лаборант РТУ МИРЭА. Data Science, ML, LLM. Преподаватель Яндекс Лицея.">
+    <meta name="twitter:image" content="https://alex-50.github.io/assets/avatar.jpg">
+    <meta name="author" content="Александр Баранов">
+    <link rel="canonical" href="https://alex-50.github.io/">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 
     <!-- Theme -->
     <meta name="theme-color" content="#1a1b26">
+
+    <!-- Не показываем splash повторно в рамках сессии и при reduced-motion -->
+    <script>
+        (function () {
+            try {
+                if (sessionStorage.getItem('splashSeen') === '1' ||
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    document.documentElement.classList.add('skip-splash');
+                }
+            } catch (e) { /* private mode / file:// */ }
+        })();
+    </script>
 
     <style>
         /* ============================================================
@@ -79,7 +102,7 @@
 
             --max-width: 936px;
             --text-max-width: 750px;
-            --spacing: 2rem;
+            --spacing: 2.5rem;
         }
 
         * {
@@ -105,6 +128,30 @@
             position: relative;
         }
 
+        /* Мягкое фоновое свечение, чтобы страница не была плоской */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(80% 45% at 50% -5%, rgba(122, 162, 247, 0.075), transparent 70%),
+                radial-gradient(60% 42% at 92% 105%, rgba(187, 154, 247, 0.05), transparent 72%);
+        }
+
+        ::selection {
+            background: rgba(122, 162, 247, 0.35);
+            color: #ffffff;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
         /* ============================================================
            SPLASH
            ============================================================ */
@@ -119,7 +166,30 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
             transition: opacity 0.5s ease;
+        }
+
+        #splash.hiding {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        html.skip-splash #splash { display: none !important; }
+        html.skip-splash main   { opacity: 1 !important; }
+
+        .splash-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            font-size: 0.6875rem;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            opacity: 0;
+            animation: fadeIn 0.35s ease 1.35s forwards;
         }
 
         #splash canvas {
@@ -137,6 +207,7 @@
             font-size: 1.1rem;
             color: var(--green);
             min-width: 300px;
+            padding: 0 1rem;
         }
 
         #splash-text .line {
@@ -145,11 +216,11 @@
             animation: fadeIn 0.3s ease forwards;
         }
 
-        #splash-text .line:nth-child(1) { animation-delay: 0.2s; }
-        #splash-text .line:nth-child(2) { animation-delay: 0.6s; }
-        #splash-text .line:nth-child(3) { animation-delay: 1.0s; }
-        #splash-text .line:nth-child(4) { animation-delay: 1.4s; }
-        #splash-text .line:nth-child(5) { animation-delay: 1.8s; }
+        #splash-text .line:nth-child(1) { animation-delay: 0.15s; }
+        #splash-text .line:nth-child(2) { animation-delay: 0.40s; }
+        #splash-text .line:nth-child(3) { animation-delay: 0.65s; }
+        #splash-text .line:nth-child(4) { animation-delay: 0.90s; }
+        #splash-text .line:nth-child(5) { animation-delay: 1.15s; }
 
         /* Фиксированная ширина префикса: `>`, `>>`, `>>>` дают одинаковый отступ */
         #splash-text .prompt {
@@ -193,12 +264,9 @@
             line-height: 1;
             white-space: nowrap;
             text-shadow:
-                0 0 4px currentColor,
-                0 0 12px currentColor,
-                0 0 24px currentColor;
-            filter: saturate(1.2);
-            opacity: 0.75;
-            animation: sideFlicker 6s ease-in-out infinite;
+                0 0 6px currentColor,
+                0 0 18px currentColor;
+            opacity: 0.7;
         }
 
         .side-decor .code {
@@ -212,56 +280,39 @@
             opacity: 0.7;
         }
 
-        @keyframes sideFlicker {
-            0%, 100% {
-                opacity: 0.75;
-                text-shadow:
-                    0 0 4px currentColor,
-                    0 0 12px currentColor,
-                    0 0 24px currentColor;
-            }
-            50% {
-                opacity: 0.45;
-                text-shadow:
-                    0 0 3px currentColor,
-                    0 0 8px currentColor,
-                    0 0 16px currentColor;
-            }
-        }
-
         /* ЛЕВАЯ КОЛОНКА */
-        .side-decor.side-left span:nth-child(1)  { top: 5%;  left: 5%;  font-size: 0.8125rem; animation-delay: 0s;   animation-duration: 7s; }
-        .side-decor.side-left span:nth-child(2)  { top: 14%; left: 35%; font-size: 0.75rem;   animation-delay: 0.6s; animation-duration: 5s; }
-        .side-decor.side-left span:nth-child(3)  { top: 24%; left: 8%;  font-size: 0.8125rem; animation-delay: 1.2s; animation-duration: 9s; }
-        .side-decor.side-left span:nth-child(4)  { top: 34%; left: 40%; font-size: 0.875rem;  animation-delay: 1.8s; animation-duration: 6s; }
-        .side-decor.side-left span:nth-child(5)  { top: 44%; left: 10%; font-size: 0.8125rem; animation-delay: 2.4s; animation-duration: 8s; }
-        .side-decor.side-left span:nth-child(6)  { top: 54%; left: 42%; font-size: 0.75rem;   animation-delay: 3s;   animation-duration: 4.5s; }
-        .side-decor.side-left span:nth-child(7)  { top: 64%; left: 6%;  font-size: 0.75rem;   animation-delay: 3.6s; animation-duration: 6.5s; }
-        .side-decor.side-left span:nth-child(8)  { top: 74%; left: 38%; font-size: 0.8125rem; animation-delay: 4.2s; animation-duration: 5.5s; }
-        .side-decor.side-left span:nth-child(9)  { top: 84%; left: 10%; font-size: 0.875rem;  animation-delay: 4.8s; animation-duration: 7.5s; }
-        .side-decor.side-left span:nth-child(10) { top: 93%; left: 32%; font-size: 0.6875rem; animation-delay: 5.4s; animation-duration: 8.5s; }
-        .side-decor.side-left span:nth-child(11) { top: 19%; left: 22%; font-size: 0.8125rem; animation-delay: 0.9s; animation-duration: 6s; }
-        .side-decor.side-left span:nth-child(12) { top: 39%; left: 24%; font-size: 0.75rem;   animation-delay: 2.1s; animation-duration: 7s; }
-        .side-decor.side-left span:nth-child(13) { top: 59%; left: 18%; font-size: 0.875rem;  animation-delay: 3.3s; animation-duration: 5s; }
-        .side-decor.side-left span:nth-child(14) { top: 79%; left: 28%; font-size: 0.8125rem; animation-delay: 4.5s; animation-duration: 9s; }
-        .side-decor.side-left span:nth-child(15) { top: 89%; left: 45%; font-size: 0.75rem;   animation-delay: 5.7s; animation-duration: 6.5s; }
+        .side-decor.side-left span:nth-child(1)  { top: 5%;  left: 5%;  font-size: 0.8125rem; }
+        .side-decor.side-left span:nth-child(2)  { top: 14%; left: 35%; font-size: 0.75rem; }
+        .side-decor.side-left span:nth-child(3)  { top: 24%; left: 8%;  font-size: 0.8125rem; }
+        .side-decor.side-left span:nth-child(4)  { top: 34%; left: 40%; font-size: 0.875rem; }
+        .side-decor.side-left span:nth-child(5)  { top: 44%; left: 10%; font-size: 0.8125rem; }
+        .side-decor.side-left span:nth-child(6)  { top: 54%; left: 42%; font-size: 0.75rem; }
+        .side-decor.side-left span:nth-child(7)  { top: 64%; left: 6%;  font-size: 0.75rem; }
+        .side-decor.side-left span:nth-child(8)  { top: 74%; left: 38%; font-size: 0.8125rem; }
+        .side-decor.side-left span:nth-child(9)  { top: 84%; left: 10%; font-size: 0.875rem; }
+        .side-decor.side-left span:nth-child(10) { top: 93%; left: 32%; font-size: 0.6875rem; }
+        .side-decor.side-left span:nth-child(11) { top: 19%; left: 22%; font-size: 0.8125rem; }
+        .side-decor.side-left span:nth-child(12) { top: 39%; left: 24%; font-size: 0.75rem; }
+        .side-decor.side-left span:nth-child(13) { top: 59%; left: 18%; font-size: 0.875rem; }
+        .side-decor.side-left span:nth-child(14) { top: 79%; left: 28%; font-size: 0.8125rem; }
+        .side-decor.side-left span:nth-child(15) { top: 89%; left: 45%; font-size: 0.75rem; }
 
         /* ПРАВАЯ КОЛОНКА */
-        .side-decor.side-right span:nth-child(1)  { top: 7%;  left: 10%; font-size: 0.8125rem; animation-delay: 0s;   animation-duration: 7s; }
-        .side-decor.side-right span:nth-child(2)  { top: 17%; left: 35%; font-size: 0.75rem;   animation-delay: 0.6s; animation-duration: 5s; }
-        .side-decor.side-right span:nth-child(3)  { top: 27%; left: 8%;  font-size: 0.8125rem; animation-delay: 1.2s; animation-duration: 9s; }
-        .side-decor.side-right span:nth-child(4)  { top: 37%; left: 38%; font-size: 0.875rem;  animation-delay: 1.8s; animation-duration: 6s; }
-        .side-decor.side-right span:nth-child(5)  { top: 47%; left: 12%; font-size: 0.8125rem; animation-delay: 2.4s; animation-duration: 8s; }
-        .side-decor.side-right span:nth-child(6)  { top: 57%; left: 30%; font-size: 0.75rem;   animation-delay: 3s;   animation-duration: 4.5s; }
-        .side-decor.side-right span:nth-child(7)  { top: 67%; left: 6%;  font-size: 0.75rem;   animation-delay: 3.6s; animation-duration: 6.5s; }
-        .side-decor.side-right span:nth-child(8)  { top: 77%; left: 35%; font-size: 0.8125rem; animation-delay: 4.2s; animation-duration: 5.5s; }
-        .side-decor.side-right span:nth-child(9)  { top: 87%; left: 10%; font-size: 0.875rem;  animation-delay: 4.8s; animation-duration: 7.5s; }
-        .side-decor.side-right span:nth-child(10) { top: 95%; left: 32%; font-size: 0.6875rem; animation-delay: 5.4s; animation-duration: 8.5s; }
-        .side-decor.side-right span:nth-child(11) { top: 22%; left: 22%; font-size: 0.8125rem; animation-delay: 0.9s; animation-duration: 6s; }
-        .side-decor.side-right span:nth-child(12) { top: 42%; left: 24%; font-size: 0.75rem;   animation-delay: 2.1s; animation-duration: 7s; }
-        .side-decor.side-right span:nth-child(13) { top: 62%; left: 18%; font-size: 0.875rem;  animation-delay: 3.3s; animation-duration: 5s; }
-        .side-decor.side-right span:nth-child(14) { top: 82%; left: 28%; font-size: 0.8125rem; animation-delay: 4.5s; animation-duration: 9s; }
-        .side-decor.side-right span:nth-child(15) { top: 92%; left: 45%; font-size: 0.75rem;   animation-delay: 5.7s; animation-duration: 6.5s; }
+        .side-decor.side-right span:nth-child(1)  { top: 7%;  left: 10%; font-size: 0.8125rem; }
+        .side-decor.side-right span:nth-child(2)  { top: 17%; left: 35%; font-size: 0.75rem; }
+        .side-decor.side-right span:nth-child(3)  { top: 27%; left: 8%;  font-size: 0.8125rem; }
+        .side-decor.side-right span:nth-child(4)  { top: 37%; left: 38%; font-size: 0.875rem; }
+        .side-decor.side-right span:nth-child(5)  { top: 47%; left: 12%; font-size: 0.8125rem; }
+        .side-decor.side-right span:nth-child(6)  { top: 57%; left: 30%; font-size: 0.75rem; }
+        .side-decor.side-right span:nth-child(7)  { top: 67%; left: 6%;  font-size: 0.75rem; }
+        .side-decor.side-right span:nth-child(8)  { top: 77%; left: 35%; font-size: 0.8125rem; }
+        .side-decor.side-right span:nth-child(9)  { top: 87%; left: 10%; font-size: 0.875rem; }
+        .side-decor.side-right span:nth-child(10) { top: 95%; left: 32%; font-size: 0.6875rem; }
+        .side-decor.side-right span:nth-child(11) { top: 22%; left: 22%; font-size: 0.8125rem; }
+        .side-decor.side-right span:nth-child(12) { top: 42%; left: 24%; font-size: 0.75rem; }
+        .side-decor.side-right span:nth-child(13) { top: 62%; left: 18%; font-size: 0.875rem; }
+        .side-decor.side-right span:nth-child(14) { top: 82%; left: 28%; font-size: 0.8125rem; }
+        .side-decor.side-right span:nth-child(15) { top: 92%; left: 45%; font-size: 0.75rem; }
 
         .side-decor span:nth-child(3n) { transform: rotate(8deg); }
         .side-decor span:nth-child(4n) { transform: rotate(-6deg); }
@@ -309,11 +360,69 @@
             justify-content: center;
             border-radius: 50%;
             padding: 90px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            box-shadow:
-                inset 0 0 120px rgba(0, 0, 0, 0.3),
-                0 0 180px rgba(158, 206, 106, 0.08);
+            background:
+                radial-gradient(circle at 50% 50%,
+                    transparent 0 36%,
+                    rgba(122, 162, 247, 0.035) 47%,
+                    rgba(187, 154, 247, 0.022) 58%,
+                    transparent 71%),
+                radial-gradient(circle at 50% 50%,
+                    rgba(30, 31, 46, 0.7) 0%,
+                    rgba(26, 27, 38, 0.25) 58%,
+                    transparent 72%);
+            border: none;
+            box-shadow: none;
+            isolation: isolate;
+        }
+
+        /* Живое, несимметричное свечение позади фото */
+        .hero .avatar-halo {
+            position: absolute;
+            inset: -8%;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 36% 40%, rgba(158, 206, 106, 0.28), transparent 52%),
+                radial-gradient(circle at 64% 60%, rgba(122, 162, 247, 0.25), transparent 54%),
+                radial-gradient(circle at 50% 50%, rgba(187, 154, 247, 0.18), transparent 70%);
+            opacity: 0.95;
+        }
+
+        /* Нейросетевой слой: рисуется из JS */
+        .hero .neural {
+            position: absolute;
+            top: -6%;
+            left: -6%;
+            width: 112%;
+            height: 112%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.95;
+            transition: opacity 0.4s ease;
+        }
+
+        .hero .avatar-wrap:hover .neural {
+            opacity: 1;
+        }
+
+        .hero .avatar-ring {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero .avatar-ring--outer {
+            inset: -2.5%;
+            border: 1px dashed rgba(192, 202, 245, 0.1);
+            transform: rotate(-8deg) scaleY(0.96);
+            animation: orbitTilt 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes orbitTilt {
+            0%   { transform: rotate(-8deg) scaleY(0.96); }
+            100% { transform: rotate(7deg)  scaleY(1.02); }
         }
 
         .hero .avatar {
@@ -323,85 +432,20 @@
             border-radius: 50%;
             object-fit: cover;
             object-position: center;
-            border: 3px solid var(--border);
+            border: 1px solid rgba(192, 202, 245, 0.35);
             display: block;
-            z-index: 2;
-            transition: border-color 0.3s ease;
+            z-index: 3;
             pointer-events: none;
+            box-shadow:
+                0 0 0 5px rgba(22, 22, 30, 0.85),
+                0 0 0 6px rgba(122, 162, 247, 0.22),
+                0 0 40px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(158, 206, 106, 0.1);
+            transition: border-color 0.35s ease;
         }
 
         .hero .avatar-wrap:hover .avatar {
-            border-color: var(--green);
-        }
-
-        .hero .pcb {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .hero .pcb .trace {
-            stroke: var(--border);
-            stroke-width: 1.5;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .hero .pcb .pad {
-            fill: var(--bg-section);
-            stroke: var(--border);
-            stroke-width: 1.5;
-            transition: all 0.4s ease;
-            animation: padPulse 4s ease-in-out infinite;
-        }
-
-        .hero .pcb .pad:nth-of-type(1) { animation-delay: 0s;   }
-        .hero .pcb .pad:nth-of-type(2) { animation-delay: 0.5s; }
-        .hero .pcb .pad:nth-of-type(3) { animation-delay: 1s;   }
-        .hero .pcb .pad:nth-of-type(4) { animation-delay: 1.5s; }
-        .hero .pcb .pad:nth-of-type(5) { animation-delay: 2s;   }
-        .hero .pcb .pad:nth-of-type(6) { animation-delay: 2.5s; }
-        .hero .pcb .pad:nth-of-type(7) { animation-delay: 3s;   }
-        .hero .pcb .pad:nth-of-type(8) { animation-delay: 3.5s; }
-
-        @keyframes padPulse {
-            0%, 100% {
-                stroke: var(--border);
-                filter: none;
-            }
-            50% {
-                stroke: var(--green);
-                filter: drop-shadow(0 0 4px rgba(158, 206, 106, 0.6));
-            }
-        }
-
-        .hero .pcb .via {
-            fill: var(--border);
-            transition: all 0.4s ease;
-        }
-
-        .hero .pcb .signal {
-            opacity: 0;
-            animation: signalPulse 3s linear infinite;
-        }
-
-        .hero .pcb .signal-1 { animation-delay: 0s;    fill: var(--green);  }
-        .hero .pcb .signal-2 { animation-delay: 0.5s;  fill: var(--blue);   }
-        .hero .pcb .signal-3 { animation-delay: 1s;    fill: var(--pink);   }
-        .hero .pcb .signal-4 { animation-delay: 1.5s;  fill: var(--orange); }
-        .hero .pcb .signal-5 { animation-delay: 2s;    fill: var(--purple); }
-        .hero .pcb .signal-6 { animation-delay: 2.5s;  fill: var(--yellow); }
-
-        @keyframes signalPulse {
-            0%   { opacity: 0; }
-            10%  { opacity: 1; }
-            90%  { opacity: 1; }
-            100% { opacity: 0; }
+            border-color: rgba(158, 206, 106, 0.65);
         }
 
         .hero h1 {
@@ -469,6 +513,11 @@
         section {
             padding: var(--spacing) 0;
             border-top: 1px solid var(--border);
+        }
+
+        /* У hero не нужна линия сверху — она висит в начале страницы без контекста */
+        section.hero {
+            border-top: 0;
         }
 
         section h2 {
@@ -605,10 +654,19 @@
 
         .project-preview {
             width: 100%;
+            aspect-ratio: 16 / 10;
             height: auto;
             display: block;
+            object-fit: contain;
             border-bottom: 1px solid var(--border);
-            background: var(--bg);
+            background:
+                radial-gradient(circle at 50% 30%, rgba(122, 162, 247, 0.06), transparent 62%),
+                var(--bg-section);
+            transition: filter 0.3s ease;
+        }
+
+        .project:hover .project-preview {
+            filter: brightness(1.06);
         }
 
         .project-body { padding: 1.25rem; }
@@ -731,7 +789,7 @@
         }
 
         @media (max-width: 600px) {
-            :root { --spacing: 1.5rem; }
+            :root { --spacing: 1.75rem; }
 
             .hero {
                 min-height: 55vh;
@@ -795,6 +853,21 @@
         }
 
         /* ============================================================
+           REDUCED MOTION
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ============================================================
            ЗАЩИТА КАРТИНОК (без drag / выделения / контекстного меню)
            pointer-events НЕ трогаем глобально — иначе умирают hover и клики
            ============================================================ */
@@ -813,11 +886,20 @@
             -webkit-touch-callout: none;
         }
     </style>
+
+    <noscript>
+        <style>
+            #splash { display: none !important; }
+            main { opacity: 1 !important; }
+            .side-decor { display: none; }
+            #typewriter::after { content: attr(data-text); }
+        </style>
+    </noscript>
 </head>
 <body>
 
 <!-- SPLASH -->
-<div id="splash">
+<div id="splash" aria-hidden="true">
     <canvas id="matrix-canvas"></canvas>
     <div id="splash-text">
         <div class="line"><span class="prompt">&gt;</span>initializing portfolio...</div>
@@ -826,6 +908,7 @@
         <div class="line"><span class="prompt">&gt;&gt;</span>connection established</div>
         <div class="line"><span class="prompt">&gt;&gt;&gt;</span>welcome, visitor</div>
     </div>
+    <div class="splash-hint">[ клик — пропустить ]</div>
 </div>
 
 <!-- БОКОВЫЕ СИМВОЛЫ (слева) -->
@@ -872,63 +955,9 @@
     <!-- HERO -->
     <section class="hero">
         <div class="avatar-wrap">
-            <svg class="pcb" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path class="trace" d="M 40 60 L 40 100 L 70 130" />
-                <path class="trace" d="M 40 200 L 40 160 L 70 130" />
-                <path class="trace" d="M 220 60 L 220 100 L 190 130" />
-                <path class="trace" d="M 220 200 L 220 160 L 190 130" />
-                <path class="trace" d="M 130 30 L 100 30 L 70 60" />
-                <path class="trace" d="M 130 230 L 100 230 L 70 200" />
-                <path class="trace" d="M 130 30 L 160 30 L 190 60" />
-                <path class="trace" d="M 130 230 L 160 230 L 190 200" />
-                <path class="trace" d="M 40 60 L 70 30 L 100 30" />
-                <path class="trace" d="M 40 200 L 70 230 L 100 230" />
-                <path class="trace" d="M 220 60 L 190 30 L 160 30" />
-                <path class="trace" d="M 220 200 L 190 230 L 160 230" />
-
-                <circle class="pad" cx="40"  cy="60"  r="5" />
-                <circle class="pad" cx="40"  cy="200" r="5" />
-                <circle class="pad" cx="220" cy="60"  r="5" />
-                <circle class="pad" cx="220" cy="200" r="5" />
-                <circle class="pad" cx="130" cy="30"  r="5" />
-                <circle class="pad" cx="130" cy="230" r="5" />
-                <circle class="pad" cx="70"  cy="130" r="4" />
-                <circle class="pad" cx="190" cy="130" r="4" />
-
-                <circle class="via" cx="70"  cy="30"  r="2.5" />
-                <circle class="via" cx="100" cy="30"  r="2.5" />
-                <circle class="via" cx="160" cy="30"  r="2.5" />
-                <circle class="via" cx="190" cy="30"  r="2.5" />
-                <circle class="via" cx="70"  cy="230" r="2.5" />
-                <circle class="via" cx="100" cy="230" r="2.5" />
-                <circle class="via" cx="160" cy="230" r="2.5" />
-                <circle class="via" cx="190" cy="230" r="2.5" />
-
-                <circle class="signal signal-1" r="3">
-                    <animateMotion dur="3s" repeatCount="indefinite"
-                        path="M 40 60 L 40 100 L 70 130" />
-                </circle>
-                <circle class="signal signal-2" r="3">
-                    <animateMotion dur="3s" repeatCount="indefinite"
-                        path="M 220 60 L 220 100 L 190 130" />
-                </circle>
-                <circle class="signal signal-3" r="3">
-                    <animateMotion dur="3s" repeatCount="indefinite"
-                        path="M 130 30 L 100 30 L 70 60" />
-                </circle>
-                <circle class="signal signal-4" r="3">
-                    <animateMotion dur="3s" repeatCount="indefinite"
-                        path="M 130 230 L 100 230 L 70 200" />
-                </circle>
-                <circle class="signal signal-5" r="3">
-                    <animateMotion dur="3s" repeatCount="indefinite"
-                        path="M 130 30 L 160 30 L 190 60" />
-                </circle>
-                <circle class="signal signal-6" r="3">
-                    <animateMotion dur="3s" repeatCount="indefinite"
-                        path="M 220 200 L 190 230 L 160 230" />
-                </circle>
-            </svg>
+            <div class="avatar-halo" aria-hidden="true"></div>
+            <canvas class="neural" aria-hidden="true"></canvas>
+            <div class="avatar-ring avatar-ring--outer" aria-hidden="true"></div>
 
             <img src="assets/avatar.jpg" alt="Александр Баранов" class="avatar"
                  width="600" height="600" loading="eager" decoding="async"
@@ -1117,7 +1146,7 @@
             <img src="https://raw.githubusercontent.com/alex-50/AIE-MIREA/main/project/artifacts/baselines/LinearSVC%20Tuned_confusion_matrix.png"
                  alt="AIE-MIREA preview"
                  class="project-preview"
-                 width="1200" height="630" loading="lazy" decoding="async"
+                 width="1200" height="750" loading="lazy" decoding="async"
                  draggable="false">
             <div class="project-body">
                 <div class="project-header">
@@ -1138,7 +1167,7 @@
             <img src="https://raw.githubusercontent.com/alex-50/insight-forms/master/docs/corr.gif"
                  alt="insight-forms preview"
                  class="project-preview"
-                 width="1200" height="630" loading="lazy" decoding="async"
+                 width="1200" height="750" loading="lazy" decoding="async"
                  draggable="false">
             <div class="project-body">
                 <div class="project-header">
@@ -1159,7 +1188,7 @@
             <img src="https://raw.githubusercontent.com/alex-50/vk-links/master/screenshots/degree_gradient.png"
                  alt="vk-links preview"
                  class="project-preview"
-                 width="1200" height="630" loading="lazy" decoding="async"
+                 width="1200" height="750" loading="lazy" decoding="async"
                  draggable="false">
             <div class="project-body">
                 <div class="project-header">
@@ -1179,7 +1208,7 @@
             <img src="https://raw.githubusercontent.com/alex-50/snake/master/demo/CLASSIC_LIGHTTHEME.gif"
                  alt="snake preview"
                  class="project-preview"
-                 width="1200" height="630" loading="lazy" decoding="async"
+                 width="1200" height="750" loading="lazy" decoding="async"
                  draggable="false">
             <div class="project-body">
                 <div class="project-header">
@@ -1214,101 +1243,822 @@
 
 <!-- SCRIPTS -->
 <script>
-    /* ============================================================
-       SPLASH (матрица)
-       ============================================================ */
     (function () {
+        'use strict';
+
+        const root = document.documentElement;
         const splash = document.getElementById('splash');
-        const canvas = document.getElementById('matrix-canvas');
-        const ctx = canvas.getContext('2d');
         const content = document.getElementById('content');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const skipSplash = root.classList.contains('skip-splash') || reduceMotion || !splash;
 
-        const width = canvas.width = window.innerWidth;
-        const height = canvas.height = window.innerHeight;
-        const fontSize = 16;
-        const columns = Math.floor(width / fontSize);
-        const chars = 'アァカサタナハマヤャラワガザダバパ0123456789';
+        let revealed = false;
+        let siteRevealed = false;
+        let typeStarted = false;
 
-        const drops = Array(columns).fill(0).map(() => ({
-            y: Math.random() * -height,
-            speed: 6 + Math.random() * 10
-        }));
+        function revealSite() {
+            if (revealed) return;
+            revealed = true;
+            siteRevealed = true;
+            if (content) content.classList.add('visible');
+            document.querySelectorAll('.side-decor').forEach(el => el.classList.add('visible'));
+            startTypewriter();
+            window.dispatchEvent(new Event('site:reveal'));
+        }
 
-        const startTime = Date.now();
-        const splashDuration = 2200;
+        function startTypewriter() {
+            if (typeStarted) return;
+            typeStarted = true;
 
-        function draw() {
-            const elapsed = Date.now() - startTime;
-            ctx.fillStyle = 'rgba(26, 27, 38, 0.15)';
-            ctx.fillRect(0, 0, width, height);
-            ctx.fillStyle = '#9ece6a';
-            ctx.font = fontSize + 'px monospace';
+            const target = document.getElementById('typewriter');
+            if (!target) return;
 
-            for (let i = 0; i < drops.length; i++) {
-                const drop = drops[i];
-                const char = chars[Math.floor(Math.random() * chars.length)];
-                ctx.fillText(char, i * fontSize, drop.y);
-                drop.y += drop.speed;
+            const text = target.getAttribute('data-text') || target.textContent || '';
+            if (reduceMotion) {
+                target.textContent = text;
+                return;
             }
 
-            if (elapsed > splashDuration) {
-                const fadeProgress = Math.min((elapsed - splashDuration) / 500, 1);
-                splash.style.opacity = 1 - fadeProgress;
-                if (fadeProgress >= 1) {
-                    content.classList.add('visible');
-                    splash.remove();
-                    return;
+            target.textContent = '';
+            let index = 0;
+
+            function type() {
+                if (index < text.length) {
+                    target.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(type, 45 + Math.random() * 25);
                 }
+            }
+
+            type();
+        }
+
+        /* ============================================================
+           SPLASH (матрица)
+           ============================================================ */
+        function startSplash() {
+            if (!splash) {
+                revealSite();
+                return;
+            }
+
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            const fontSize = 16;
+            const chars = 'アァカサタナハマヤャラワガザダバパ0123456789';
+            const splashDuration = 1800;
+
+            let done = false;
+            let width = 0;
+            let height = 0;
+            let drops = [];
+
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+
+                const columns = Math.max(1, Math.floor(width / fontSize));
+                drops = Array.from({ length: columns }, () => ({
+                    y: Math.random() * -height,
+                    speed: 6 + Math.random() * 10
+                }));
+            }
+
+            function finish() {
+                if (done) return;
+                done = true;
+                revealSite();
+                splash.classList.add('hiding');
+                window.removeEventListener('keydown', onKey);
+                window.removeEventListener('resize', resize);
+                setTimeout(() => splash.remove(), reduceMotion ? 0 : 500);
+            }
+
+            function onKey(event) {
+                if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    finish();
+                }
+            }
+
+            splash.addEventListener('click', finish, { once: true });
+            window.addEventListener('keydown', onKey);
+
+            if (!ctx) {
+                setTimeout(finish, 900);
+                return;
+            }
+
+            resize();
+            window.addEventListener('resize', resize);
+
+            const startTime = performance.now();
+
+            function draw(now) {
+                const elapsed = now - startTime;
+
+                ctx.fillStyle = 'rgba(26, 27, 38, 0.15)';
+                ctx.fillRect(0, 0, width, height);
+                ctx.fillStyle = '#9ece6a';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const drop = drops[i];
+                    const char = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(char, i * fontSize, drop.y);
+                    drop.y += drop.speed;
+
+                    if (drop.y > height + fontSize * 2 && Math.random() > 0.985) {
+                        drop.y = -fontSize;
+                    }
+                }
+
+                if (!done && elapsed > splashDuration) finish();
+                if (splash.isConnected) requestAnimationFrame(draw);
             }
 
             requestAnimationFrame(draw);
         }
 
-        requestAnimationFrame(draw);
-    })();
-
-    /* ============================================================
-       ЭФФЕКТ ПЕЧАТНОЙ МАШИНКИ + ПОКАЗ SIDE-СИМВОЛОВ
-       ============================================================ */
-    (function () {
-        const target = document.getElementById('typewriter');
-        if (!target) return;
-
-        const text = target.getAttribute('data-text') || '';
-        let index = 0;
-
-        const speed = 70;
-        const startDelay = 2800;
-
-        function type() {
-            if (index < text.length) {
-                target.textContent += text.charAt(index);
-                index++;
-                setTimeout(type, speed);
-            }
+        if (skipSplash) {
+            if (splash) splash.remove();
+            revealSite();
+        } else {
+            try { sessionStorage.setItem('splashSeen', '1'); } catch (e) { /* ignore */ }
+            startSplash();
         }
 
-        setTimeout(() => {
-            document.querySelectorAll('.side-decor').forEach(el => {
-                el.classList.add('visible');
+        /* ============================================================
+           НЕЙРОСЕТЕВАЯ РАМКА ВОКРУГ ФОТО
+           ============================================================ */
+        (function initNeuralHalo() {
+            const wrap = document.querySelector('.avatar-wrap');
+            if (!wrap) return;
+
+            const canvas = wrap.querySelector('.neural');
+            const photo = wrap.querySelector('.avatar');
+            if (!canvas || !photo) return;
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const TAU = Math.PI * 2;
+            const palette = ['#9ece6a', '#7aa2f7', '#bb9af7', '#f7768e', '#ff9e64', '#e0af68'];
+
+            let w = 0;
+            let h = 0;
+            let cx = 0;
+            let cy = 0;
+            let innerR = 0;
+            let outerR = 0;
+            let nodes = [];
+            let edges = [];
+            let pulses = [];
+            let motes = [];
+            let spurs = [];
+            let raf = null;
+            let last = 0;
+            let time = 0;
+            let spawnTimer = 350;
+            let onScreen = true;
+            let siteReady = siteRevealed;
+
+            const rand = (min, max) => min + Math.random() * (max - min);
+            const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+            // Заранее рисуем мягкие пятна-свечения: drawImage намного
+            // дешевле, чем shadowBlur на каждом импульсе.
+            function makeGlowSprite(color) {
+                const size = 64;
+                const sprite = document.createElement('canvas');
+                sprite.width = size;
+                sprite.height = size;
+
+                const g = sprite.getContext('2d');
+                const value = parseInt(color.slice(1), 16);
+                const r = (value >> 16) & 255;
+                const gr = (value >> 8) & 255;
+                const b = value & 255;
+
+                const gradient = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+                gradient.addColorStop(0, `rgba(${r}, ${gr}, ${b}, 0.95)`);
+                gradient.addColorStop(0.2, `rgba(${r}, ${gr}, ${b}, 0.5)`);
+                gradient.addColorStop(0.48, `rgba(${r}, ${gr}, ${b}, 0.16)`);
+                gradient.addColorStop(1, `rgba(${r}, ${gr}, ${b}, 0)`);
+
+                g.fillStyle = gradient;
+                g.fillRect(0, 0, size, size);
+                return sprite;
+            }
+
+            const glowSprites = new Map(
+                palette.map(color => [color, makeGlowSprite(color)])
+            );
+
+            function layout() {
+                const rect = canvas.getBoundingClientRect();
+                const photoRect = photo.getBoundingClientRect();
+                if (rect.width < 20 || photoRect.width < 20) return;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 1);
+                w = rect.width;
+                h = rect.height;
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                cx = w / 2;
+                cy = h / 2;
+                innerR = photoRect.width / 2 + Math.max(8, w * 0.012);
+                outerR = Math.min(w, h) / 2 - 6;
+
+                buildNetwork();
+            }
+
+            function buildNetwork() {
+                nodes = [];
+                edges = [];
+                pulses = [];
+                spurs = [];
+                spawnTimer = 350;
+
+                const ring = Math.max(1, outerR - innerR);
+                const count = Math.round(clamp((w * h) / 11000, 30, 76));
+
+                // Несколько случайных центров, вокруг которых сгущаются узлы
+                const clusters = Array.from({ length: 5 }, () => ({
+                    a: rand(0, TAU),
+                    r: rand(innerR + ring * 0.16, outerR - ring * 0.16),
+                    spread: rand(0.2, 0.6)
+                }));
+
+                function addNode(a, r) {
+                    nodes.push({
+                        baseA: a,
+                        baseR: r,
+                        a,
+                        r,
+                        x: 0,
+                        y: 0,
+                        wobA: rand(0.00010, 0.00048),
+                        wobR: rand(0.8, 5.5),
+                        phase: rand(0, TAU),
+                        speed: rand(0.45, 1.5),
+                        size: rand(1.0, 2.6),
+                        hub: Math.random() < 0.07,
+                        accent: Math.random() < 0.2
+                            ? palette[(Math.random() * palette.length) | 0]
+                            : null,
+                        twinkle: Math.random(),
+                        flash: 0,
+                        flashColor: '#7aa2f7'
+                    });
+                }
+
+                for (let i = 0; i < count; i++) {
+                    if (Math.random() < 0.7) {
+                        const cluster = clusters[(Math.random() * clusters.length) | 0];
+                        addNode(
+                            cluster.a + rand(-cluster.spread, cluster.spread),
+                            clamp(
+                                cluster.r + rand(-0.2, 0.2) * ring,
+                                innerR + 2,
+                                outerR - 2
+                            )
+                        );
+                    } else {
+                        addNode(rand(0, TAU), rand(innerR + 2, outerR - 2));
+                    }
+                }
+
+                // Отдельные узлы у самой кромки фото и у внешнего края
+                const band = Math.round(count * 0.15);
+                for (let i = 0; i < band; i++) {
+                    addNode(rand(0, TAU), innerR + rand(2, ring * 0.14));
+                    addNode(rand(0, TAU), outerR - rand(2, ring * 0.14));
+                }
+
+                motes = Array.from({ length: Math.round(clamp(count * 0.24, 12, 26)) }, () => ({
+                    baseA: rand(0, TAU),
+                    baseR: rand(innerR + 3, outerR - 3),
+                    a: 0,
+                    r: 0,
+                    x: 0,
+                    y: 0,
+                    speed: rand(0.00002, 0.00013) * (Math.random() < 0.5 ? -1 : 1),
+                    drift: rand(2, 9),
+                    phase: rand(0, TAU),
+                    size: rand(0.4, 1.2),
+                    accent: Math.random() < 0.25
+                        ? palette[(Math.random() * palette.length) | 0]
+                        : null
+                }));
+
+                // Короткие «усики»-дендриты, которые никуда не ведут
+                nodes.forEach((node, i) => {
+                    if (Math.random() > 0.3) return;
+
+                    const branches = 1;
+                    for (let b = 0; b < branches; b++) {
+                        const outward = node.baseR < (innerR + outerR) / 2 ? 1 : -1;
+                        spurs.push({
+                            node: i,
+                            a2: node.baseA + rand(-0.24, 0.24),
+                            r2: clamp(
+                                node.baseR + outward * rand(ring * 0.05, ring * 0.24),
+                                innerR + 1,
+                                outerR - 1
+                            ),
+                            bend: rand(-0.28, 0.28),
+                            width: rand(0.4, 0.9),
+                            alpha: rand(0.16, 0.36)
+                        });
+                    }
+                });
+
+                const seen = new Set();
+                const keyFor = (i, j) => (i < j ? i + ':' + j : j + ':' + i);
+
+                function connect(i, j, strong, wild) {
+                    if (i === j) return;
+                    const key = keyFor(i, j);
+                    if (seen.has(key)) return;
+                    seen.add(key);
+
+                    const bend = wild ? rand(-0.38, 0.38) : rand(-0.08, 0.08);
+                    const thick = strong || Math.random() < 0.08;
+
+                    edges.push({
+                        a: i,
+                        b: j,
+                        bend,
+                        width: thick ? rand(1.8, 2.8) : rand(0.8, 1.4),
+                        alpha: thick ? rand(0.65, 0.9) : rand(0.32, 0.6),
+                        glow: thick || Math.random() < 0.16,
+                        accent: Math.random() < (thick ? 0.3 : 0.15)
+                            ? palette[(Math.random() * palette.length) | 0]
+                            : null
+                    });
+                }
+
+                // Ближайшие соседи: сначала те, что на той же орбите,
+                // потом — с небольшим радиальным смещением
+                const angleDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+
+                nodes.forEach((node, i) => {
+                    const near = [];
+
+                    nodes.forEach((other, j) => {
+                        if (i === j) return;
+                        const angular = angleDiff(node.baseA, other.baseA);
+                        const radial = Math.abs(node.baseR - other.baseR);
+                        near.push({ j, score: angular * 130 + radial * 1.4 });
+                    });
+
+                    near.sort((p, q) => p.score - q.score);
+                    near.slice(0, node.hub ? 3 : 2).forEach(({ j }) => connect(i, j, node.hub));
+                });
+
+                // Радиальные отростки — как дендриты от кромки фото наружу
+                nodes.forEach((node, i) => {
+                    if (Math.random() > 0.32) return;
+
+                    const candidates = [];
+                    nodes.forEach((other, j) => {
+                        if (i === j) return;
+                        const angular = angleDiff(node.baseA, other.baseA);
+                        const radial = other.baseR - node.baseR;
+
+                        if (angular < 0.34 && radial > ring * 0.16) {
+                            candidates.push({
+                                j,
+                                score: angular * 2 + Math.abs(radial - ring * 0.34) / ring
+                            });
+                        }
+                    });
+
+                    candidates.sort((p, q) => p.score - q.score);
+                    if (candidates[0]) connect(i, candidates[0].j, false);
+                });
+
+                // Немного длинных связей для хаоса
+                const longLinks = Math.round(clamp(nodes.length * 0.07, 4, 10));
+                for (let k = 0; k < longLinks; k++) {
+                    const i = (Math.random() * nodes.length) | 0;
+                    const j = (Math.random() * nodes.length) | 0;
+                    if (i !== j) connect(i, j, false, true);
+                }
+            }
+
+            function updateNodes() {
+                const globalTurn = time * 0.000035;
+
+                for (const node of nodes) {
+                    node.a = node.baseA + globalTurn + Math.sin(time * node.wobA * node.speed + node.phase) * 0.055;
+                    node.r = node.baseR + Math.sin(time * 0.00065 * node.speed + node.phase * 1.7) * node.wobR;
+                    node.x = cx + Math.cos(node.a) * node.r;
+                    node.y = cy + Math.sin(node.a) * node.r;
+                    node.twinkle = 0.5 + 0.5 * Math.sin(time * 0.0021 * node.speed + node.phase * 2.3);
+
+                    if (node.flash > 0) {
+                        node.flash = Math.max(0, node.flash - 0.018);
+                    } else if (Math.random() < 0.00022) {
+                        node.flash = 0.7 + Math.random() * 0.3;
+                        node.flashColor = palette[(Math.random() * palette.length) | 0];
+                    }
+                }
+
+                for (const mote of motes) {
+                    mote.a = mote.baseA + time * mote.speed;
+                    mote.r = mote.baseR + Math.sin(time * 0.00085 + mote.phase) * mote.drift;
+                    mote.x = cx + Math.cos(mote.a) * mote.r;
+                    mote.y = cy + Math.sin(mote.a) * mote.r;
+                }
+            }
+
+            function controlPoint(a, b, bend) {
+                // Контрольная точка в полярных координатах: ребро плавно
+                // изгибается вдоль орбиты, а не выглядит как хорда.
+                let mx = Math.cos(a.a) + Math.cos(b.a);
+                let my = Math.sin(a.a) + Math.sin(b.a);
+                const len = Math.hypot(mx, my);
+
+                if (len < 0.0001) {
+                    mx = -Math.sin(a.a);
+                    my = Math.cos(a.a);
+                } else {
+                    mx /= len;
+                    my /= len;
+                }
+
+                const midR = ((a.r + b.r) / 2) * (1 + bend);
+
+                return {
+                    x: cx + mx * midR,
+                    y: cy + my * midR
+                };
+            }
+
+            function pointOnCurve(a, cp, b, t) {
+                const inv = 1 - t;
+                return {
+                    x: inv * inv * a.x + 2 * inv * t * cp.x + t * t * b.x,
+                    y: inv * inv * a.y + 2 * inv * t * cp.y + t * t * b.y
+                };
+            }
+
+            function addPulse(edge, color, reverse, speed) {
+                if (pulses.length > 24) return;
+                pulses.push({
+                    edge,
+                    color,
+                    reverse,
+                    p: 0,
+                    speed: speed || rand(0.0008, 0.0026)
+                });
+            }
+
+            function spawnPulse() {
+                if (!edges.length) return;
+
+                const color = palette[(Math.random() * palette.length) | 0];
+
+                // Иногда — «вспышка» из узла сразу в несколько связей
+                if (Math.random() < 0.3) {
+                    const nodeIndex = (Math.random() * nodes.length) | 0;
+                    const connected = edges.filter(e => e.a === nodeIndex || e.b === nodeIndex);
+                    const picks = connected.sort(() => Math.random() - 0.5).slice(0, 3);
+
+                    picks.forEach(edge => {
+                        addPulse(edge, color, edge.b === nodeIndex, rand(0.0008, 0.0020));
+                    });
+                } else {
+                    const edge = edges[(Math.random() * edges.length) | 0];
+                    addPulse(edge, color, Math.random() < 0.5, rand(0.0006, 0.0028));
+                }
+            }
+
+            function updatePulses(dt) {
+                for (let i = pulses.length - 1; i >= 0; i--) {
+                    const pulse = pulses[i];
+                    pulse.p += pulse.speed * dt;
+
+                    if (pulse.p < 1) continue;
+
+                    const endIndex = pulse.reverse ? pulse.edge.a : pulse.edge.b;
+                    const endNode = nodes[endIndex];
+
+                    if (endNode) {
+                        endNode.flash = 1;
+                        endNode.flashColor = pulse.color;
+                    }
+
+                    pulses.splice(i, 1);
+
+                    // Импульс может передаться дальше по сети
+                    if (pulses.length < 20 && Math.random() < 0.5) {
+                        const next = edges.filter(e => e.a === endIndex || e.b === endIndex);
+                        if (next.length) {
+                            const edge = next[(Math.random() * next.length) | 0];
+                            addPulse(
+                                edge,
+                                pulse.color,
+                                edge.b === endIndex,
+                                pulse.speed * rand(0.85, 1.2)
+                            );
+                        }
+                    }
+                }
+            }
+
+            function update(dt) {
+                time += dt;
+                updateNodes();
+                updatePulses(dt);
+
+                spawnTimer -= dt;
+                if (spawnTimer <= 0) {
+                    spawnPulse();
+                    spawnTimer = rand(200, 700);
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, outerR, 0, TAU);
+                ctx.arc(cx, cy, innerR, 0, TAU, true);
+                ctx.clip();
+
+                ctx.lineCap = 'round';
+
+                // Дендриты-усики
+                for (const spur of spurs) {
+                    const a = nodes[spur.node];
+                    if (!a) continue;
+
+                    const cp = controlPoint(a, { a: spur.a2, r: spur.r2 }, spur.bend);
+                    const bx = cx + Math.cos(spur.a2) * spur.r2;
+                    const by = cy + Math.sin(spur.a2) * spur.r2;
+
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.quadraticCurveTo(cp.x, cp.y, bx, by);
+                    ctx.lineWidth = spur.width;
+                    ctx.strokeStyle = 'rgba(154, 165, 220, 1)';
+                    ctx.globalAlpha = spur.alpha;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(bx, by, 0.9, 0, TAU);
+                    ctx.fillStyle = '#a9b2e0';
+                    ctx.globalAlpha = spur.alpha * 0.85;
+                    ctx.fill();
+                }
+
+                ctx.globalAlpha = 1;
+
+                // Связи
+                for (const edge of edges) {
+                    const a = nodes[edge.a];
+                    const b = nodes[edge.b];
+                    if (!a || !b) continue;
+
+                    const cp = controlPoint(a, b, edge.bend);
+                    edge._cp = cp;
+
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.quadraticCurveTo(cp.x, cp.y, b.x, b.y);
+
+                    // Вместо shadowBlur — широкая полупрозрачная подложка
+                    if (edge.glow) {
+                        ctx.lineWidth = edge.width + 2.5;
+                        ctx.strokeStyle = edge.accent || 'rgba(122, 162, 247, 0.85)';
+                        ctx.globalAlpha = edge.alpha * 0.22;
+                        ctx.stroke();
+                    }
+
+                    ctx.lineWidth = edge.width;
+                    ctx.strokeStyle = edge.accent || 'rgba(154, 165, 220, 1)';
+                    ctx.globalAlpha = edge.alpha;
+                    ctx.stroke();
+                }
+
+                ctx.globalAlpha = 1;
+
+                // Лёгкая пыль, дрейфующая между связями
+                for (const mote of motes) {
+                    ctx.beginPath();
+                    ctx.arc(mote.x, mote.y, mote.size, 0, TAU);
+                    ctx.fillStyle = mote.accent || '#a9b2e0';
+                    ctx.globalAlpha = 0.12 + 0.22 * (0.5 + 0.5 * Math.sin(time * 0.0018 + mote.phase));
+                    ctx.fill();
+                }
+
+                ctx.globalAlpha = 1;
+
+                // Узлы
+                for (const node of nodes) {
+                    const twinkle = 0.35 + 0.65 * node.twinkle;
+                    const core = node.hub ? node.size * 1.8 : node.size;
+
+                    // Мягкое свечение — только у акцентных и крупных узлов
+                    if (node.accent || node.hub) {
+                        ctx.beginPath();
+                        ctx.arc(node.x, node.y, core * 2.8, 0, TAU);
+                        ctx.fillStyle = node.accent || '#7aa2f7';
+                        ctx.globalAlpha = node.accent
+                            ? 0.04 + 0.08 * twinkle
+                            : 0.02 + 0.045 * twinkle;
+                        ctx.fill();
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, core, 0, TAU);
+                    ctx.fillStyle = node.accent || '#8f9ad0';
+                    ctx.globalAlpha = node.accent
+                        ? 0.45 + 0.5 * twinkle
+                        : 0.28 + 0.4 * twinkle;
+                    ctx.fill();
+                }
+
+                ctx.globalAlpha = 1;
+
+                // Кольца-вспышки в узлах, куда дошёл импульс
+                for (const node of nodes) {
+                    if (node.flash <= 0.01) continue;
+
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, node.size + (1 - node.flash) * 13, 0, TAU);
+                    ctx.strokeStyle = node.flashColor;
+                    ctx.globalAlpha = node.flash * 0.7;
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+
+                    if (node.flash > 0.35) {
+                        const spike = 2 + (1 - node.flash) * 12;
+                        ctx.beginPath();
+                        ctx.moveTo(node.x - spike, node.y);
+                        ctx.lineTo(node.x + spike, node.y);
+                        ctx.moveTo(node.x, node.y - spike);
+                        ctx.lineTo(node.x, node.y + spike);
+                        ctx.globalAlpha = (node.flash - 0.35) * 0.55;
+                        ctx.stroke();
+                    }
+                }
+
+                ctx.globalAlpha = 1;
+                ctx.globalCompositeOperation = 'lighter';
+
+                // Импульсы + короткий след
+                for (const pulse of pulses) {
+                    const a = pulse.reverse ? nodes[pulse.edge.b] : nodes[pulse.edge.a];
+                    const b = pulse.reverse ? nodes[pulse.edge.a] : nodes[pulse.edge.b];
+                    if (!a || !b) continue;
+
+                    const cp = pulse.edge._cp || controlPoint(a, b, pulse.edge.bend);
+                    const p = Math.min(pulse.p, 1);
+                    const pos = pointOnCurve(a, cp, b, p);
+                    const tail = pointOnCurve(a, cp, b, Math.max(0, p - 0.13));
+
+                    ctx.beginPath();
+                    ctx.moveTo(tail.x, tail.y);
+                    ctx.lineTo(pos.x, pos.y);
+                    ctx.strokeStyle = pulse.color;
+                    ctx.globalAlpha = 0.5;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    const sprite = glowSprites.get(pulse.color);
+                    const glowSize = 26 + Math.sin(p * Math.PI) * 10;
+
+                    if (sprite) {
+                        ctx.globalAlpha = 0.9;
+                        ctx.drawImage(
+                            sprite,
+                            pos.x - glowSize / 2,
+                            pos.y - glowSize / 2,
+                            glowSize,
+                            glowSize
+                        );
+                    }
+
+                    ctx.globalAlpha = 0.98;
+                    ctx.fillStyle = pulse.color;
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, 2 + Math.sin(p * Math.PI) * 1.5, 0, TAU);
+                    ctx.fill();
+                }
+
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.globalAlpha = 1;
+                ctx.restore();
+            }
+
+            function frame(now) {
+                raf = null;
+
+                const elapsed = now - last;
+                if (elapsed < 1000 / 24) {
+                    raf = requestAnimationFrame(frame);
+                    return;
+                }
+
+                // Ограничиваем отрисовку 24 fps — для плавных импульсов хватает
+                last = now - (elapsed % (1000 / 24));
+                const dt = Math.min(elapsed, 50);
+
+                update(dt);
+                draw();
+
+                if (!reduceMotion && siteReady && onScreen && !document.hidden) {
+                    raf = requestAnimationFrame(frame);
+                }
+            }
+
+            function start() {
+                if (!siteReady || reduceMotion || raf || !onScreen || document.hidden) return;
+                last = performance.now();
+                raf = requestAnimationFrame(frame);
+            }
+
+            function stop() {
+                if (raf) cancelAnimationFrame(raf);
+                raf = null;
+            }
+
+            if (!siteReady) {
+                window.addEventListener('site:reveal', () => {
+                    siteReady = true;
+                    start();
+                }, { once: true });
+            }
+
+            layout();
+
+            if (reduceMotion) {
+                update(0);
+                draw();
+
+                if ('ResizeObserver' in window) {
+                    new ResizeObserver(() => {
+                        layout();
+                        update(0);
+                        draw();
+                    }).observe(wrap);
+                } else {
+                    window.addEventListener('resize', () => {
+                        layout();
+                        update(0);
+                        draw();
+                    });
+                }
+                return;
+            }
+
+            if ('ResizeObserver' in window) {
+                new ResizeObserver(() => layout()).observe(wrap);
+            } else {
+                window.addEventListener('resize', layout);
+            }
+
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver((entries) => {
+                    onScreen = entries[0].isIntersecting;
+                    if (onScreen) start(); else stop();
+                }, { threshold: 0 }).observe(wrap);
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stop(); else start();
             });
-            type();
-        }, startDelay);
+
+            // Не тратим ресурсы, когда окно не в фокусе
+            window.addEventListener('blur', stop);
+            window.addEventListener('focus', start);
+
+            start();
+        })();
+
+        /* ============================================================
+           ЗАЩИТА КАРТИНОК: без drag / без выделения / без контекстного меню
+           ============================================================ */
+        document.querySelectorAll('img').forEach(img => {
+            img.setAttribute('draggable', 'false');
+            img.addEventListener('dragstart', e => e.preventDefault());
+            img.addEventListener('contextmenu', e => e.preventDefault());
+            img.addEventListener('selectstart', e => e.preventDefault());
+        });
+
+        document.addEventListener('dragstart', e => {
+            if (e.target.tagName === 'IMG') e.preventDefault();
+        });
     })();
-
-    /* ============================================================
-       ЗАЩИТА КАРТИНОК: без drag / без выделения / без контекстного меню
-       ============================================================ */
-    document.querySelectorAll('img').forEach(img => {
-        img.setAttribute('draggable', 'false');
-        img.addEventListener('dragstart', e => e.preventDefault());
-        img.addEventListener('contextmenu', e => e.preventDefault());
-        img.addEventListener('selectstart', e => e.preventDefault());
-    });
-
-    document.addEventListener('dragstart', e => {
-        if (e.target.tagName === 'IMG') e.preventDefault();
-    });
 </script>
 
 </body>
